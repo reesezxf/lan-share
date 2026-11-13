@@ -1,0 +1,12 @@
+# Local transfer history and uploads
+/.lan-share-data/
+
+# Python and editor files
+__pycache__/
+*.py[cod]
+/.venv/
+/.idea/
+/.serena/
+
+# Local documentation
+/使用说明.md

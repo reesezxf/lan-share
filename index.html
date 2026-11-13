@@ -1,0 +1,502 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>轻传 · 局域网中转站</title>
+  <style>
+    :root{--bg:#f6f7f5;--paper:#fff;--ink:#202c29;--muted:#728079;--line:#e5e9e5;--green:#23735b;--green-dark:#195a46;--soft:#eaf3ed;--danger:#b84d45;--shadow:0 8px 32px #1d392105}
+    *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}button,input,textarea{font:inherit}button,a,input,textarea{-webkit-tap-highlight-color:transparent}button{cursor:pointer}button:disabled{cursor:not-allowed;opacity:.5}a{color:inherit;text-decoration:none}button{border:0}button:focus-visible,a:focus-visible{outline:3px solid #80b39e;outline-offset:3px}input:focus,textarea:focus{outline:2px solid #91bba7;outline-offset:1px}button,input,textarea{border-radius:9px}button{transition:background .12s,color .12s}svg{width:19px;height:19px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;flex-shrink:0}[hidden]{display:none!important}.sprite{display:none}.shell{max-width:1216px;margin:auto;padding:0 44px}.topbar{height:91px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);gap:18px}.brand{display:flex;align-items:center;gap:12px}.brand-mark{width:39px;height:39px;background:var(--green);border-radius:12px;display:grid;place-items:center;color:white}.brand-mark svg{width:25px;height:25px}.brand h1{font-size:23px;line-height:1.1;margin:0;letter-spacing:2px}.brand small{font-size:9px;letter-spacing:2px;color:var(--muted);display:block;margin-top:5px}.top-actions{display:flex;gap:13px;align-items:center}.pill{display:inline-flex;align-items:center;gap:7px;color:var(--green);font-size:12px;border:1px solid #d4e5da;background:#f2f8f3;border-radius:30px;padding:5px 11px;white-space:nowrap}.dot{height:6px;width:6px;display:inline-block;background:#378467;border-radius:50%}.pill.offline{color:#9b6a28;background:#fff6e9;border-color:#ecd8b8}.offline .dot{background:#b4843e}.icon-button{width:32px;height:32px;background:transparent;display:inline-grid;place-items:center;color:var(--muted);border-radius:7px}.icon-button:hover{background:#edf0ed;color:var(--ink)}.text-button{background:transparent;color:var(--muted);padding:6px 9px;font-size:12px}.text-button:hover{background:#edf0ed;color:var(--ink)}.intro{padding:37px 0 28px;display:flex;align-items:flex-end;justify-content:space-between;gap:20px}.eyebrow{font-size:10px;letter-spacing:2.2px;color:var(--green);font-weight:650;margin:0 0 9px}.intro h2{font-size:29px;font-weight:600;letter-spacing:.4px;margin:0 0 7px}.intro p{color:var(--muted);margin:0;font-size:13px}.device{display:flex;gap:9px;align-items:center;color:var(--muted);font-size:12px;white-space:nowrap}.device input{background:white;border:1px solid var(--line);padding:7px 10px;width:135px;color:var(--ink);font-size:12px}.workspace{display:grid;grid-template-columns:360px minmax(0,1fr);gap:25px;align-items:start}.panel{background:var(--paper);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.composer{padding:23px}.panel-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:20px}.panel-heading h3{font-size:15px;margin:0;font-weight:650}.section-number{font-size:10px;letter-spacing:1px;color:#9aaba1}.tabbar{display:flex;border-bottom:1px solid var(--line);margin-bottom:20px;gap:23px}.tab{display:flex;gap:7px;align-items:center;background:transparent;color:var(--muted);border-radius:0;padding:0 1px 12px;font-size:13px;border-bottom:2px solid transparent;margin-bottom:-1px}.tab[aria-selected=true]{color:var(--green);border-color:var(--green);font-weight:600}.tab svg{width:16px;height:16px}.field-label{font-size:12px;color:var(--muted);display:block;margin-bottom:8px}.message-input{display:block;resize:vertical;width:100%;min-height:219px;max-height:450px;border:1px solid var(--line);background:#fbfcfa;padding:13px 14px;line-height:1.8;font-size:13px;color:var(--ink)}textarea::placeholder,input::placeholder{color:#a1aaa4}.input-bottom{font-size:10px;color:#9aa49d;display:flex;justify-content:space-between;margin:8px 0 19px;gap:10px}.primary{background:var(--green);color:white;display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 17px;font-size:13px;font-weight:550}.primary:hover{background:var(--green-dark)}.wide{width:100%}.primary svg{width:16px;height:16px}.secondary{border:1px solid var(--line);background:#fff;padding:9px 15px;color:var(--ink);font-size:13px}.secondary:hover{background:var(--bg)}.note{border-top:1px solid var(--line);padding-top:17px;margin:21px 0 0;color:var(--muted);font-size:11px;line-height:1.85;display:flex;gap:9px}.note svg{width:15px;height:15px;margin-top:3px;color:#8b9c91}.note p{margin:0}.connection-card{padding:17px 20px;margin-top:15px;background:transparent;box-shadow:none;border-style:dashed}.connection-card .label{display:flex;gap:7px;align-items:center;font-size:11px;color:var(--muted);margin-bottom:9px}.connection-card svg{height:14px;width:14px}.address-row{display:flex;align-items:center;gap:8px;justify-content:space-between}.address-row code{font:12px/1.6 Consolas,monospace;overflow-wrap:anywhere;color:#53645a}.connection-card p{font-size:10px;color:#9aa49d;margin:7px 0 0;line-height:1.8}.history{min-height:529px;padding:23px}.history .panel-heading{margin-bottom:17px}.history-title{display:flex;gap:9px;align-items:center}.count{background:#f0f3ef;border:1px solid var(--line);color:var(--muted);font-size:10px;padding:0 7px;border-radius:5px;font-weight:400}.history-tools{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-bottom:18px;border-bottom:1px solid var(--line)}.filters{display:flex;gap:3px}.filter{padding:5px 11px;border-radius:7px;color:var(--muted);font-size:11px;background:transparent}.filter.active{background:var(--soft);color:var(--green);font-weight:600}.search{position:relative;max-width:180px;min-width:110px}.search svg{position:absolute;left:9px;top:9px;width:14px;height:14px;color:#99a39c;pointer-events:none}.search input{border:1px solid var(--line);background:#fbfcfa;width:100%;padding:6px 9px 6px 29px;font-size:11px;color:var(--ink)}.entries{display:flex;flex-direction:column;gap:12px;padding-top:18px;max-height:610px;overflow:auto;scrollbar-width:thin;scrollbar-color:#d8dfd9 transparent}.entry{border:1px solid var(--line);border-radius:10px;padding:15px 16px;background:white}.entry-meta{display:flex;align-items:center;justify-content:space-between;font-size:10px;color:#8d9890;gap:12px}.sender{display:flex;align-items:center;gap:6px;min-width:0}.sender>span:first-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:180px}.mine{font-size:9px;color:var(--green);background:var(--soft);padding:0 5px;border-radius:4px;white-space:nowrap}.entry-meta time{white-space:nowrap}.text-content{margin:10px 0 8px;font-size:13px;line-height:1.85;white-space:pre-wrap;word-break:break-word;overflow-wrap:anywhere;max-height:200px;overflow:auto}.entry-actions{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:8px}.kind-tag{font-size:9px;letter-spacing:.9px;color:#a0aba3}.small-action{font-size:11px;display:inline-flex;gap:5px;align-items:center;border:1px solid var(--line);padding:4px 9px;background:white;color:#63746a;border-radius:6px}.small-action:hover{color:var(--green);border-color:#b7d0c0;background:#f7faf7}.small-action svg{width:12px;height:12px}.actions-right{display:flex;align-items:center;gap:5px}.delete-action{width:27px;height:27px}.delete-action svg{height:13px;width:13px}.delete-action:hover{color:var(--danger);background:#fff3f1}.file-content{display:flex;align-items:center;gap:12px;margin-top:13px}.file-icon{width:39px;height:45px;border-radius:7px;background:#edf3ee;display:grid;place-items:center;color:#4c8066;flex-shrink:0}.file-info{min-width:0}.file-name{font-size:13px;font-weight:550;word-break:break-word}.file-size{font-size:10px;color:var(--muted);margin-top:3px}.empty{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:326px;text-align:center;padding:20px}.empty-icon{height:64px;width:64px;background:#f2f6f1;border:1px solid #e6ede4;border-radius:19px;display:grid;place-items:center;color:#779681;margin-bottom:18px}.empty-icon svg{width:29px;height:29px}.empty h4{font-size:14px;font-weight:550;margin:0 0 7px}.empty p{font-size:11px;color:var(--muted);line-height:1.9;max-width:250px;margin:0}.dropzone{background:#fbfcfa;border:1px dashed #bfd1c3;border-radius:10px;width:100%;padding:29px 17px;display:flex;align-items:center;flex-direction:column;text-align:center;color:var(--muted)}.dropzone:hover,.dropzone.dragging{border-color:var(--green);background:#f0f7f1}.dropzone svg{width:27px;height:27px;color:var(--green);margin-bottom:10px}.dropzone strong{font-size:12px;font-weight:550;color:var(--ink)}.dropzone span{font-size:10px;margin-top:6px}.queue{display:flex;flex-direction:column;gap:7px;margin:13px 0}.queue-item{display:flex;align-items:center;gap:8px;font-size:11px;border-bottom:1px solid #f0f2ee;padding-bottom:7px}.queue-item>span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.queue-item small{color:var(--muted);white-space:nowrap}.queue-item .icon-button{width:24px;height:24px}.queue-item svg{width:13px;height:13px}.progress-box{margin:13px 0 14px;font-size:11px;color:var(--muted)}.progress-top{display:flex;justify-content:space-between;gap:10px;margin-bottom:7px}.progress-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}progress{width:100%;height:6px;accent-color:var(--green);display:block}.transfer-actions{display:flex;gap:8px}.footer{display:flex;justify-content:space-between;color:#919d94;font-size:10px;padding:25px 0 26px;gap:15px}.footer-left{display:flex;gap:6px;align-items:center}.footer svg{width:12px;height:12px}.auth-wrap{min-height:calc(100vh - 130px);display:flex;justify-content:center;align-items:center;padding:40px 0 60px}.auth-card{width:426px;padding:36px}.auth-card .eyebrow{margin-bottom:12px}.auth-card h2{font-size:25px;font-weight:600;margin:0 0 8px}.auth-card .auth-desc{color:var(--muted);font-size:12px;margin:0 0 27px;line-height:1.9}.auth-card label{font-size:12px;color:#53645a;display:block;margin:17px 0 7px}.auth-card input{width:100%;border:1px solid var(--line);background:#fbfcfa;padding:11px 13px;color:var(--ink);font-size:14px}.auth-card input.code{letter-spacing:4px;font-family:Consolas,monospace}.auth-card .primary{margin-top:24px}.auth-tip{font-size:10px;color:var(--muted);border-top:1px solid var(--line);margin:24px 0 0;padding-top:17px;line-height:1.9}.error{font-size:11px;color:var(--danger);margin:12px 0 0;min-height:17px}.toast-stack{position:fixed;bottom:25px;left:50%;transform:translateX(-50%);z-index:20;display:flex;flex-direction:column;gap:8px;max-width:calc(100vw - 32px);pointer-events:none}.toast{background:#263e32;color:white;border-radius:10px;padding:11px 20px;font-size:12px;box-shadow:0 6px 22px #132b2622;overflow-wrap:anywhere}.toast.error-toast{background:#964d42}dialog{border:1px solid var(--line);border-radius:15px;padding:25px;max-width:400px;width:calc(100vw - 36px);box-shadow:0 22px 80px #112c2422;color:var(--ink)}dialog::backdrop{background:#1b302742}dialog h3{margin:0 0 10px;font-size:17px}dialog p{font-size:12px;color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 24px}dialog .dialog-actions{display:flex;justify-content:flex-end;gap:8px}.danger{background:#b45448}.danger:hover{background:#98473d}.warning-banner{background:#fff7e8;color:#906c30;border:1px solid #eddfc3;padding:10px 14px;font-size:12px;border-radius:9px;margin-bottom:19px}
+    @media(min-width:1350px){.shell{padding:0 35px}.workspace{grid-template-columns:370px minmax(0,1fr);gap:29px}.intro{padding-top:43px}}
+    @media(max-width:900px){.shell{padding:0 24px}.workspace{grid-template-columns:315px minmax(0,1fr);gap:17px}.composer,.history{padding:19px}.intro h2{font-size:25px}.history-tools{flex-wrap:wrap}.search{max-width:none;flex:1}.intro{align-items:flex-start}.device{margin-top:13px}.device label{display:none}}
+    @media(max-width:680px){.shell{padding:0 17px}.topbar{height:76px}.brand h1{font-size:21px}.brand-mark{height:35px;width:35px}.top-actions{gap:3px}.pill{font-size:10px;padding:4px 8px}.intro{padding:27px 0 22px;display:block}.intro h2{font-size:24px}.intro p{font-size:11px}.device{margin-top:16px}.device label{display:block}.device input{width:145px}.workspace{grid-template-columns:1fr;gap:20px}.composer,.history{padding:20px}.message-input{min-height:160px}.connection-card{margin-top:12px}.entries{max-height:none}.history{min-height:400px}.empty{min-height:235px}.footer{font-size:9px;flex-wrap:wrap}.auth-wrap{align-items:flex-start;padding-top:42px;min-height:auto}.auth-card{padding:28px 24px}.section-number{font-size:9px}.history-tools{flex-wrap:nowrap}.search{max-width:160px;min-width:85px}.filter{padding:5px 9px}}
+    @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+    .paste-hint{font-size:11px;color:var(--muted);margin:11px 0 0;line-height:1.8}
+    .image-preview{display:block;width:100%;padding:0;margin-top:13px;background:#f3f6f1;border:1px solid var(--line);border-radius:8px;overflow:hidden;cursor:zoom-in;color:var(--muted)}
+    .image-preview:hover{border-color:#98b7a2}.image-preview img{display:block;width:100%;max-height:220px;object-fit:contain}.image-preview span{display:block;font-size:10px;padding:5px 9px;border-top:1px solid var(--line)}
+    .queue-item .queue-preview{display:block;width:48px;height:38px;flex-shrink:0;padding:0;overflow:hidden;border:1px solid var(--line);border-radius:5px;background:#f3f6f1;cursor:zoom-in}.queue-preview img{display:block;width:100%;height:100%;object-fit:contain}
+    .preview-failed{font-size:10px;color:var(--muted);margin:8px 0 0}
+    dialog.image-dialog{max-width:1000px;width:calc(100vw - 36px);padding:20px}dialog.image-dialog .panel-heading{margin-bottom:14px}dialog.image-dialog h3{margin:0;overflow-wrap:anywhere;font-size:14px}
+    .image-stage{display:flex;align-items:center;justify-content:center;min-height:100px;background:#f3f6f1;border:1px solid var(--line);border-radius:8px;overflow:auto}.image-stage img{display:block;max-width:100%;max-height:calc(100dvh - 200px);object-fit:contain}
+    .image-dialog .dialog-actions{margin-top:14px}.image-dialog .preview-failed{margin:10px 0 0}
+  </style>
+</head>
+<body>
+  <svg class="sprite" aria-hidden="true" xmlns="http://www.w3.org/2000/svg"><defs>
+    <symbol id="i-transfer" viewBox="0 0 24 24"><path d="M4 8h15m-4-4 4 4-4 4M20 16H5m4-4-4 4 4 4"/></symbol>
+    <symbol id="i-text" viewBox="0 0 24 24"><path d="M4 6V4h16v2M12 4v16m-4 0h8"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M14 3H6a1 1 0 0 0-1 1v16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8zM14 3v6h5M9 13h6m-6 4h6"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24"><path d="m21 3-7 18-4-7-7-4 18-7ZM10 14 21 3"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-upload" viewBox="0 0 24 24"><path d="M12 16V3m-5 5 5-5 5 5M4 16v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-trash" viewBox="0 0 24 24"><path d="M3 6h18M9 6V3h6v3M5 6l1 15h12l1-15M10 10v7m4-7v7"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="i-link" viewBox="0 0 24 24"><path d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(1 0) scale(.9)"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 5v2"/></symbol>
+    <symbol id="i-inbox" viewBox="0 0 24 24"><path d="m3 13 4-9h10l4 9v7H3zM3 13h5l2 3h4l2-3h5"/></symbol>
+    <symbol id="i-computer" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="13" rx="2"/><path d="M12 16v5m-5 0h10"/></symbol>
+    <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M20 8a8 8 0 1 0 0 8m0-13v5h-5"/></symbol>
+    <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M6 18 18 6"/></symbol>
+  </defs></svg>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand"><div class="brand-mark"><svg aria-hidden="true"><use href="#i-transfer"/></svg></div><div><h1>轻传</h1><small>LOCAL TRANSFER</small></div></div>
+      <div class="top-actions"><span id="connectionStatus" class="pill"><span class="dot"></span><span id="statusText">局域网中转站</span></span><button id="refreshButton" class="icon-button" title="刷新连接" aria-label="刷新连接" hidden><svg aria-hidden="true"><use href="#i-refresh"/></svg></button><button id="logoutButton" class="text-button" hidden>退出</button></div>
+    </header>
+
+    <section id="authPanel" class="auth-wrap">
+      <form id="loginForm" class="panel auth-card">
+        <p class="eyebrow">YOUR LOCAL CONNECTION</p><h2>连接你的另一台电脑</h2>
+        <p class="auth-desc">输入 Python 启动窗口里的访问码，<br>让文字和文件，在两台电脑之间轻松往来。</p>
+        <label for="loginName">给这台电脑起个名字</label><input id="loginName" maxlength="40" autocomplete="off" placeholder="例如：办公电脑" required>
+        <label for="accessCode">访问码</label><input id="accessCode" class="code" type="password" maxlength="64" autocomplete="off" placeholder="启动窗口中的访问码" required spellcheck="false">
+        <p id="loginError" class="error" role="alert"></p>
+        <button id="loginButton" class="primary wide" type="submit">进入中转站 <svg aria-hidden="true"><use href="#i-transfer"/></svg></button>
+        <p class="auth-tip">两台电脑打开同一个中转站地址，即可双向发送。<br>运行 Python 的电脑需要保持开机，启动窗口保持打开。</p>
+      </form>
+    </section>
+
+    <main id="appPanel" hidden>
+      <div class="intro"><div><p class="eyebrow">A LITTLE CLOSER, A LOT EASIER</p><h2>让两台电脑，靠近一点。</h2><p>文字、链接、文件，放到这里，另一台电脑就能拿到。</p></div><div class="device"><svg aria-hidden="true"><use href="#i-computer"/></svg><label for="deviceName">本机名称</label><input id="deviceName" maxlength="40" aria-label="本机名称" autocomplete="off"></div></div>
+      <div id="offlineBanner" class="warning-banner" role="status" hidden>暂时连接不上中转站，正在重试。请检查 Python 启动窗口和网络连接。</div>
+      <div class="workspace">
+        <div>
+          <section class="panel composer" aria-label="发送内容">
+            <div class="panel-heading"><h3>发送到另一台电脑</h3><span class="section-number">01 / SEND</span></div>
+            <div class="tabbar" role="tablist" aria-label="发送类型">
+              <button id="textTab" class="tab" role="tab" type="button" aria-selected="true" aria-controls="textPanel"><svg aria-hidden="true"><use href="#i-text"/></svg>文字</button>
+              <button id="fileTab" class="tab" role="tab" type="button" aria-selected="false" aria-controls="filePanel" tabindex="-1"><svg aria-hidden="true"><use href="#i-file"/></svg>文件</button>
+            </div>
+            <form id="textPanel" role="tabpanel" aria-labelledby="textTab">
+              <label for="message" class="field-label">想传点什么？</label><textarea id="message" class="message-input" maxlength="20000" placeholder="粘贴文字、链接，或按 Ctrl+V 粘贴截图……"></textarea>
+              <div class="input-bottom"><span>Ctrl + Enter 快速发送</span><span><span id="charCount">0</span> / 20,000</span></div>
+              <button id="sendText" type="submit" class="primary wide">发送文字 <svg aria-hidden="true"><use href="#i-send"/></svg></button>
+            </form>
+            <section id="filePanel" role="tabpanel" aria-labelledby="fileTab" hidden>
+              <button id="dropzone" class="dropzone" type="button"><svg aria-hidden="true"><use href="#i-upload"/></svg><strong>点击选择，或拖拽文件到这里</strong><span id="fileLimit">支持一次选择多个文件</span></button>
+              <input id="fileInput" type="file" multiple hidden>
+              <p class="paste-hint">截图后在此页按 Ctrl+V，可先预览再发送。<br>Ctrl+Enter 快速发送待传文件。</p>
+              <div id="fileQueue" class="queue" aria-live="polite"></div>
+              <div id="progressBox" class="progress-box" hidden><div class="progress-top"><span id="progressLabel">准备上传</span><span id="progressPercent">0%</span></div><progress id="uploadProgress" value="0" max="100" aria-label="文件上传进度"></progress></div>
+              <div class="transfer-actions"><button id="sendFiles" class="primary wide" type="button" disabled>发送文件 <svg aria-hidden="true"><use href="#i-send"/></svg></button><button id="cancelUpload" class="secondary" type="button" hidden>取消</button></div>
+            </section>
+            <div class="note"><svg aria-hidden="true"><use href="#i-inbox"/></svg><p>支持 Ctrl+V 粘贴截图，发送后可直接预览。<br>另一台电脑打开此页，即可复制文字或下载文件。</p></div>
+          </section>
+          <aside class="panel connection-card"><div class="label"><svg aria-hidden="true"><use href="#i-link"/></svg>当前中转站</div><div class="address-row"><code id="serverAddress"></code><button id="copyAddress" class="icon-button" aria-label="复制中转站地址" title="复制地址"><svg aria-hidden="true"><use href="#i-copy"/></svg></button></div><p id="addressHint">另一台电脑请使用启动窗口里的局域网地址。</p></aside>
+        </div>
+        <section class="panel history" aria-label="中转记录">
+          <div class="panel-heading"><div class="history-title"><h3>中转记录</h3><span class="count" id="itemCount">0</span></div><button id="clearAll" class="text-button" disabled>清空记录</button></div>
+          <div class="history-tools"><div class="filters" aria-label="筛选中转记录"><button class="filter active" data-filter="all" aria-pressed="true">全部</button><button class="filter" data-filter="text" aria-pressed="false">文字</button><button class="filter" data-filter="file" aria-pressed="false">文件</button></div><label class="search"><svg aria-hidden="true"><use href="#i-search"/></svg><input id="searchInput" type="search" placeholder="搜索内容" aria-label="搜索内容或文件名"></label></div>
+          <div id="entries" class="entries"></div>
+          <div id="emptyState" class="empty"><div class="empty-icon"><svg aria-hidden="true"><use href="#i-inbox"/></svg></div><h4 id="emptyTitle">这里，等着你的第一条内容</h4><p id="emptyDescription">在左侧发送文字或文件，<br>两台电脑的中转记录会自动更新。</p></div>
+        </section>
+      </div>
+      <footer class="footer"><span class="footer-left"><svg aria-hidden="true"><use href="#i-lock"/></svg><span id="privacyNote">仅在局域网内传输</span></span><span id="storageNote">正在连接…</span></footer>
+    </main>
+  </div>
+  <div id="toasts" class="toast-stack" role="status" aria-live="polite"></div>
+  <dialog id="confirmDialog" aria-labelledby="confirmTitle"><h3 id="confirmTitle">删除记录？</h3><p id="confirmDescription"></p><div class="dialog-actions"><button id="confirmCancel" class="secondary" type="button">取消</button><button id="confirmDelete" class="primary danger" type="button">确认删除</button></div></dialog>
+  <dialog id="imageDialog" class="image-dialog" aria-labelledby="imageTitle">
+    <div class="panel-heading"><h3 id="imageTitle">图片预览</h3><button id="closeImage" class="icon-button" type="button" aria-label="关闭图片预览"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="image-stage"><img id="largeImage" alt="图片预览"></div>
+    <p id="imageError" class="preview-failed" role="status" hidden>图片无法预览，可能已过期或格式不受浏览器支持，请下载原文件查看。</p>
+    <div class="dialog-actions"><a id="imageDownload" class="small-action" download>下载原图</a><button id="closeImageBottom" class="secondary" type="button">关闭</button></div>
+  </dialog>
+  <script>
+    'use strict';
+    const $ = id => document.getElementById(id);
+    const state = {csrf:'', config:null, items:[], version:'', filter:'all', files:[], uploading:false, xhr:null, cancel:false, timer:null, polling:false, deleteTarget:null, online:true, used:0};
+    const queueImageUrls = new Map();
+    const entryCards = new Map();
+    const safeStorage = {
+      get(key) {try {return localStorage.getItem('lan-share-' + key) || '';} catch (_) {return ''; }},
+      set(key,value) {try {localStorage.setItem('lan-share-' + key,value);} catch (_) {}}
+    };
+    let deviceId = safeStorage.get('device-id');
+    if (!/^[a-f0-9]{32}$/.test(deviceId)) {
+      const bytes = new Uint8Array(16);
+      if (window.crypto && crypto.getRandomValues) crypto.getRandomValues(bytes);
+      else for (let i = 0; i < bytes.length; i++) bytes[i] = Math.floor(Math.random() * 256);
+      deviceId = Array.from(bytes, byte => byte.toString(16).padStart(2,'0')).join('');
+      safeStorage.set('device-id',deviceId);
+    }
+    $('loginName').value = safeStorage.get('name') || '电脑-' + deviceId.slice(0,4).toUpperCase();
+    $('serverAddress').textContent = location.origin;
+    if (!['localhost','127.0.0.1'].includes(location.hostname)) $('addressHint').textContent = '另一台电脑打开此地址，并输入同一个访问码。';
+
+    function icon(name) {
+      const svg = document.createElementNS('http://www.w3.org/2000/svg','svg');
+      svg.setAttribute('aria-hidden','true');
+      const use = document.createElementNS('http://www.w3.org/2000/svg','use');
+      use.setAttribute('href','#i-' + name); svg.append(use); return svg;
+    }
+    function el(tag, className, text) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (text !== undefined) node.textContent = text;
+      return node;
+    }
+    function toast(message, error=false) {
+      const node = el('div','toast' + (error ? ' error-toast' : ''),message);
+      $('toasts').append(node); setTimeout(() => node.remove(),5000);
+    }
+    function bytes(size) {
+      if (size < 1024) return size + ' B';
+      const units = ['KB','MB','GB','TB']; let n = size / 1024, i = 0;
+      while (n >= 1024 && i < units.length-1) { n /= 1024; i++; }
+      return n.toLocaleString('zh-CN',{maximumFractionDigits:n >= 10 ? 0 : 1}) + ' ' + units[i];
+    }
+    async function api(path, options={}) {
+      const headers = {...options.headers};
+      if (options.method && options.method !== 'GET') {
+        headers['X-Transfer-Request'] = '1';
+        if (state.csrf) headers['X-CSRF-Token'] = state.csrf;
+      }
+      if (options.json !== undefined) { headers['Content-Type'] = 'application/json'; options.body = JSON.stringify(options.json); delete options.json; }
+      const response = await fetch(path,{...options,headers,credentials:'same-origin',cache:'no-store'});
+      const data = await response.json();
+      if (!response.ok) { const error = new Error(data.error || '操作未完成，请重试'); error.status = response.status; throw error; }
+      return data;
+    }
+    function showLogin(message='') {
+      clearTimeout(state.timer); state.csrf = ''; state.config = null;
+      if ($('imageDialog').open) $('imageDialog').close();
+      state.files = []; state.items = []; entryCards.clear();
+      $('entries').replaceChildren(); queueRender();
+      $('appPanel').hidden = true; $('authPanel').hidden = false;
+      $('logoutButton').hidden = true; $('refreshButton').hidden = true;
+      $('loginError').textContent = message; $('accessCode').value = '';
+      $('statusText').textContent = '局域网中转站'; $('connectionStatus').classList.remove('offline');
+    }
+    function connected(online) {
+      state.online = online; $('offlineBanner').hidden = online;
+      $('connectionStatus').classList.toggle('offline',!online);
+      $('statusText').textContent = online ? '局域网已连接' : '连接中断';
+    }
+    function storageNote() {
+      if (!state.config) return;
+      $('storageNote').textContent = '已用 ' + bytes(state.used) + ' / ' + bytes(state.config.max_total_bytes) + ' · 最近 ' + state.config.max_items + ' 条 · 保留 ' + state.config.retention_hours + ' 小时';
+    }
+    async function enter(config) {
+      state.config = config; state.csrf = config.csrf; deviceId = config.device_id;
+      safeStorage.set('device-id',deviceId); safeStorage.set('name',config.name);
+      $('deviceName').value = config.name; $('loginName').value = config.name;
+      $('accessCode').value = ''; $('authPanel').hidden = true; $('appPanel').hidden = false;
+      $('logoutButton').hidden = false; $('refreshButton').hidden = false;
+      $('fileLimit').textContent = '可多选 · 单个文件最大 ' + bytes(config.max_file_bytes);
+      const loopback = ['localhost','127.0.0.1'].includes(location.hostname);
+      const shareUrl = loopback && config.share_urls && config.share_urls.length ? config.share_urls[0] : location.origin;
+      $('serverAddress').textContent = shareUrl;
+      $('addressHint').textContent = shareUrl.includes('://127.0.0.1:') || shareUrl.includes('://localhost:') ? '另一台电脑请使用启动窗口里的局域网地址。' : '另一台电脑打开此地址；有多张网卡时，可尝试启动窗口中的其他地址。';
+      $('privacyNote').textContent = config.https ? '局域网直连 · HTTPS 加密传输' : '局域网直连 · HTTP 传输，请在可信网络使用';
+      state.version = ''; state.items = []; state.used = 0; entryCards.clear(); connected(true); render(); storageNote();
+      await poll();
+    }
+    async function poll() {
+      if (!state.csrf || state.polling) return;
+      clearTimeout(state.timer); state.polling = true;
+      const csrf = state.csrf;
+      try {
+        const data = await api('/api/items?version=' + encodeURIComponent(state.version));
+        if (state.csrf !== csrf) return;
+        connected(true); state.used = data.used_bytes; storageNote();
+        if (data.items) { state.items = data.items; state.version = String(data.version); render(); }
+      } catch (error) {
+        if (state.csrf !== csrf) return;
+        if (error.status === 401) showLogin('连接已过期或服务已重启，请重新输入访问码');
+        else connected(false);
+      } finally {
+        state.polling = false;
+        if (state.csrf) state.timer = setTimeout(poll,document.hidden ? 6000 : 1800);
+      }
+    }
+    function handleError(error) {
+      if (error.status === 401) showLogin('连接已过期，请重新输入访问码');
+      else toast(error.message || '网络连接失败，请重试',true);
+    }
+    function action(label, glyph, callback) {
+      const button = el('button','small-action'); button.type = 'button';
+      button.append(icon(glyph),document.createTextNode(label)); button.addEventListener('click',callback);
+      return button;
+    }
+    function render() {
+      const query = $('searchInput').value.trim().toLocaleLowerCase();
+      const filtered = state.items.filter(item => (state.filter === 'all' || item.kind === state.filter) &&
+        (item.text + ' ' + item.name + ' ' + item.sender).toLocaleLowerCase().includes(query));
+      $('itemCount').textContent = state.items.length; $('clearAll').disabled = !state.items.length || state.uploading;
+      $('emptyState').hidden = filtered.length > 0;
+      $('emptyTitle').textContent = state.items.length ? '没有找到对应的内容' : '这里，等着你的第一条内容';
+      $('emptyDescription').textContent = state.items.length ? '换个关键词或筛选条件试试。' : '在左侧发送文字或文件，两台电脑的中转记录会自动更新。';
+      const fragment = document.createDocumentFragment();
+      const currentIds = new Set(state.items.map(item => item.id));
+      for (const id of entryCards.keys()) if (!currentIds.has(id)) entryCards.delete(id);
+      for (const item of filtered) {
+        if (entryCards.has(item.id)) {fragment.append(entryCards.get(item.id)); continue;}
+        const card = el('article','entry');
+        card.dataset.itemId = item.id;
+        const meta = el('div','entry-meta'), sender = el('div','sender');
+        sender.append(el('span','',item.sender));
+        if (item.device_id === deviceId) sender.append(el('span','mine','本机'));
+        const when = el('time','',new Date(item.created * 1000).toLocaleString('zh-CN',{month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hour12:false}));
+        when.dateTime = new Date(item.created * 1000).toISOString(); meta.append(sender,when); card.append(meta);
+        if (item.kind === 'text') card.append(el('div','text-content',item.text));
+        else {
+          if (item.image_type) card.append(imagePreview('/api/previews/' + item.id,item.name,'/api/files/' + item.id));
+          const file = el('div','file-content'), mark = el('div','file-icon'), info = el('div','file-info');
+          mark.append(icon('file')); info.append(el('div','file-name',item.name),el('div','file-size',bytes(item.size) + ' · 已存入中转站'));
+          file.append(mark,info); card.append(file);
+        }
+        const actions = el('div','entry-actions'), right = el('div','actions-right');
+        actions.append(el('span','kind-tag',item.kind === 'text' ? 'TEXT' : item.image_type ? 'IMAGE' : 'FILE'));
+        if (item.kind === 'text') right.append(action('复制文字','copy',() => copy(item.text)));
+        else {
+          const download = el('a','small-action'); download.href = '/api/files/' + item.id; download.download = item.name;
+          download.append(icon('download'),document.createTextNode('下载文件')); right.append(download);
+        }
+        const remove = el('button','icon-button delete-action'); remove.type = 'button';
+        remove.title = '删除这条记录'; remove.setAttribute('aria-label','删除' + (item.kind === 'file' ? '文件 ' + item.name : '这条文字'));
+        remove.append(icon('trash')); remove.addEventListener('click',() => confirmDelete(item)); right.append(remove);
+        actions.append(right); card.append(actions); entryCards.set(item.id,card); fragment.append(card);
+      }
+      $('entries').replaceChildren(fragment);
+    }
+    async function copy(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) await navigator.clipboard.writeText(text);
+        else {
+          // LAN HTTP pages do not have the modern clipboard API. Keep a fallback.
+          const previous = document.activeElement;
+          const area = el('textarea'); area.value = text; area.setAttribute('readonly','');
+          area.style.position = 'fixed'; area.style.top = '0'; area.style.left = '-9999px';
+          document.body.append(area); area.select(); area.setSelectionRange(0,area.value.length);
+          let ok;
+          try { ok = document.execCommand('copy'); } finally { area.remove(); if (previous) previous.focus(); }
+          if (!ok) throw new Error('copy failed');
+        }
+        toast('已复制');
+      } catch (_) { toast('浏览器未允许复制，请选中文字后按 Ctrl+C',true); }
+    }
+    function setTab(kind, focus=false) {
+      for (const name of ['text','file']) {
+        const selected = name === kind; $(name + 'Tab').setAttribute('aria-selected',String(selected));
+        $(name + 'Tab').tabIndex = selected ? 0 : -1; $(name + 'Panel').hidden = !selected;
+      }
+      if (focus) $(kind + 'Tab').focus();
+    }
+    function openImage(url, name, downloadUrl='') {
+      $('imageTitle').textContent = name; $('largeImage').alt = name;
+      $('imageError').hidden = true; $('largeImage').hidden = false; $('largeImage').src = url;
+      $('imageDownload').hidden = !downloadUrl;
+      if (downloadUrl) {$('imageDownload').href = downloadUrl; $('imageDownload').download = name;}
+      $('imageDialog').showModal(); $('closeImage').focus();
+    }
+    function imagePreview(url, name, downloadUrl='', queued=false) {
+      const button = el('button',queued ? 'queue-preview' : 'image-preview'); button.type = 'button';
+      button.setAttribute('aria-label','预览图片 ' + name);
+      const image = el('img'); image.alt = name; image.decoding = 'async';
+      if (!queued) image.loading = 'lazy';
+      image.addEventListener('error',() => {
+        button.hidden = true;
+        if (!queued) button.after(el('p','preview-failed','图片暂时无法预览，请下载原文件查看。'));
+      },{once:true});
+      image.src = url; button.append(image);
+      if (!queued) button.append(el('span','','点击查看大图'));
+      button.addEventListener('click',() => openImage(url,name,downloadUrl));
+      return button;
+    }
+    function queuedImageUrl(file) {
+      const limit = state.config ? state.config.max_image_preview_bytes : 0;
+      const raster = /^(image\/(png|jpeg|gif|webp|bmp))$/i.test(file.type) || /\.(png|jpe?g|gif|webp|bmp)$/i.test(file.name);
+      if (!raster || file.size > limit) return '';
+      if (!queueImageUrls.has(file)) queueImageUrls.set(file,URL.createObjectURL(file));
+      return queueImageUrls.get(file);
+    }
+    function queueRender() {
+      for (const [file,url] of queueImageUrls) {
+        if (!state.files.includes(file)) {URL.revokeObjectURL(url); queueImageUrls.delete(file);}
+      }
+      const fragment = document.createDocumentFragment();
+      state.files.forEach((file,index) => {
+        const row = el('div','queue-item'), remove = el('button','icon-button');
+        const imageUrl = queuedImageUrl(file);
+        if (imageUrl) row.append(imagePreview(imageUrl,file.name,'',true));
+        row.append(el('span','',file.name),el('small','',bytes(file.size)));
+        remove.type = 'button'; remove.append(icon('close')); remove.disabled = state.uploading;
+        remove.setAttribute('aria-label','移除待发送文件 ' + file.name);
+        remove.addEventListener('click',() => {state.files.splice(index,1); queueRender();});
+        row.append(remove); fragment.append(row);
+      });
+      $('fileQueue').replaceChildren(fragment); $('sendFiles').disabled = !state.files.length || state.uploading;
+      $('dropzone').disabled = state.uploading; $('fileInput').disabled = state.uploading;
+      $('clearAll').disabled = !state.items.length || state.uploading;
+    }
+    function addFiles(files) {
+      if (state.uploading || !state.config) return 0;
+      let added = 0;
+      for (const file of files) {
+        if (file.size > state.config.max_file_bytes) {toast(file.name + ' 超过单文件大小限制',true); continue;}
+        if (state.files.length >= 100) {toast('一次最多选择 100 个文件',true); break;}
+        state.files.push(file);
+        added++;
+      }
+      queueRender();
+      return added;
+    }
+    function upload(file,index,total) {
+      return new Promise((resolve,reject) => {
+        const xhr = new XMLHttpRequest(); state.xhr = xhr;
+        xhr.open('POST','/api/files');
+        xhr.setRequestHeader('Content-Type','application/octet-stream');
+        xhr.setRequestHeader('X-Transfer-Request','1'); xhr.setRequestHeader('X-CSRF-Token',state.csrf);
+        xhr.setRequestHeader('X-File-Name',encodeURIComponent(file.name));
+        const progress = percent => {
+          $('uploadProgress').value = percent; $('progressPercent').textContent = Math.round(percent) + '%';
+          $('progressLabel').textContent = '(' + index + '/' + total + ') ' + (percent >= 100 ? '正在保存 ' : '') + file.name;
+        };
+        progress(0);
+        xhr.upload.onprogress = event => {if (event.lengthComputable) progress(event.total ? 100 * event.loaded / event.total : 100);};
+        xhr.onload = () => {
+          let result; try { result = JSON.parse(xhr.responseText); } catch (_) {result = {};}
+          if (xhr.status >= 200 && xhr.status < 300) {progress(100); resolve(result);}
+          else {const error = new Error(result.error || '上传失败，请重试'); error.status = xhr.status; reject(error);}
+        };
+        xhr.onerror = () => reject(new Error('上传连接中断，请检查网络后重试'));
+        xhr.onabort = () => {const error = new Error('已取消当前上传'); error.aborted = true; reject(error);};
+        xhr.send(file);
+      });
+    }
+    function confirmDelete(item=null) {
+      state.deleteTarget = item ? item.id : 'all';
+      $('confirmTitle').textContent = item ? '删除这条记录？' : '清空全部中转记录？';
+      $('confirmDescription').textContent = item ? (item.kind === 'file' ? item.name + '\n\n文件会从中转站删除，已下载的副本不受影响。' : '这段文字会从两台电脑的中转记录中移除。') : '中转站里的文字和文件都会删除。两台电脑已下载的副本不受影响。';
+      $('confirmDialog').showModal(); $('confirmCancel').focus();
+    }
+
+    $('loginForm').addEventListener('submit',async event => {
+      event.preventDefault(); $('loginButton').disabled = true; $('loginError').textContent = '';
+      try {
+        const config = await api('/api/login',{method:'POST',json:{code:$('accessCode').value.trim(),name:$('loginName').value.trim(),device_id:deviceId}});
+        await enter(config);
+      } catch (error) {$('loginError').textContent = error.message || '连接失败，请检查服务是否开启';}
+      finally {$('loginButton').disabled = false;}
+    });
+    $('logoutButton').addEventListener('click',async () => {
+      if (state.uploading) {toast('请先完成或取消文件上传',true); return;}
+      try {await api('/api/logout',{method:'POST',json:{}}); showLogin();} catch (error) {handleError(error);}
+    });
+    $('deviceName').addEventListener('change',async () => {
+      if (!state.config) return;
+      try {
+        const data = await api('/api/profile',{method:'POST',json:{name:$('deviceName').value.trim()}});
+        state.config.name = data.name; $('deviceName').value = data.name;
+        safeStorage.set('name',data.name); $('loginName').value = data.name; toast('设备名称已更新');
+      } catch (error) {$('deviceName').value = state.config ? state.config.name : ''; handleError(error);}
+    });
+    $('textPanel').addEventListener('submit',async event => {
+      event.preventDefault();
+      if (!$('message').value.trim() || $('sendText').disabled) return;
+      const text = $('message').value;
+      $('sendText').disabled = true;
+      try {
+        await api('/api/text',{method:'POST',json:{text}});
+        if ($('message').value === text) {$('message').value = ''; $('charCount').textContent = '0';}
+        toast('文字已发送，另一台电脑可直接复制'); state.version = ''; await poll();
+      } catch (error) {handleError(error);} finally {$('sendText').disabled = false;}
+    });
+    $('message').addEventListener('input',() => {$('charCount').textContent = $('message').value.length.toLocaleString('zh-CN');});
+    $('message').addEventListener('keydown',event => {if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing) {event.preventDefault(); $('textPanel').requestSubmit();}});
+    for (const kind of ['text','file']) {
+      $(kind + 'Tab').addEventListener('click',() => setTab(kind));
+      $(kind + 'Tab').addEventListener('keydown',event => {
+        if (['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) {event.preventDefault(); setTab(event.key === 'Home' ? 'text' : event.key === 'End' ? 'file' : kind === 'text' ? 'file' : 'text',true);}
+      });
+    }
+    document.querySelectorAll('[data-filter]').forEach(button => button.addEventListener('click',() => {
+      state.filter = button.dataset.filter;
+      document.querySelectorAll('[data-filter]').forEach(b => {b.classList.toggle('active',b === button); b.setAttribute('aria-pressed',String(b === button));}); render();
+    }));
+    $('searchInput').addEventListener('input',render); $('refreshButton').addEventListener('click',() => {state.version = ''; poll();});
+    $('copyAddress').addEventListener('click',() => {
+      const address = $('serverAddress').textContent;
+      copy(address);
+      if (address.includes('://127.0.0.1:') || address.includes('://localhost:')) toast('另一台电脑需使用启动窗口中的局域网 IP 地址');
+    });
+    $('dropzone').addEventListener('click',() => $('fileInput').click());
+    $('fileInput').addEventListener('change',() => {addFiles($('fileInput').files); $('fileInput').value = '';});
+    for (const event of ['dragenter','dragover']) $('dropzone').addEventListener(event,e => {e.preventDefault(); $('dropzone').classList.add('dragging');});
+    for (const event of ['dragleave','drop']) $('dropzone').addEventListener(event,e => {e.preventDefault(); $('dropzone').classList.remove('dragging');});
+    $('dropzone').addEventListener('drop',event => addFiles(event.dataTransfer.files));
+    document.addEventListener('paste',event => {
+      if (!state.csrf || !state.config || !event.clipboardData || $('imageDialog').open || $('confirmDialog').open) return;
+      const clipboard = event.clipboardData;
+      let images = Array.from(clipboard.items || [])
+        .filter(item => item.kind === 'file' && item.type.startsWith('image/'))
+        .map(item => item.getAsFile()).filter(Boolean);
+      if (!images.length) images = Array.from(clipboard.files || []).filter(file => file.type.startsWith('image/'));
+      if (!images.length) return; // Let ordinary text paste keep its native behavior.
+      event.preventDefault();
+      if (state.uploading) {toast('文件正在发送，请完成或取消后再粘贴截图',true); return;}
+      const now = new Date();
+      const stamp = [now.getFullYear(),now.getMonth()+1,now.getDate(),now.getHours(),now.getMinutes(),now.getSeconds()]
+        .map((part,index) => index ? String(part).padStart(2,'0') : String(part)).join('');
+      const extensions = {'image/png':'png','image/jpeg':'jpg','image/gif':'gif','image/webp':'webp','image/bmp':'bmp'};
+      const files = images.map((file,index) => {
+        const extension = extensions[file.type.toLowerCase()];
+        if (extension && (!file.name || /^(image|blob)(\.[^.]+)?$/i.test(file.name))) {
+          return new File([file],'截图-' + stamp + '-' + (index+1) + '.' + extension,{type:file.type,lastModified:Date.now()});
+        }
+        return file;
+      });
+      const added = addFiles(files);
+      if (added) {setTab('file'); $('dropzone').focus(); toast('已粘贴 ' + added + ' 张图片，点击“发送文件”或按 Ctrl+Enter 发送');}
+    });
+    document.addEventListener('keydown',event => {
+      if ((event.ctrlKey || event.metaKey) && event.key === 'Enter' && !event.isComposing &&
+          $('fileTab').getAttribute('aria-selected') === 'true' && !state.uploading &&
+          !$('appPanel').hidden && !$('imageDialog').open && !$('confirmDialog').open) {
+        event.preventDefault(); if (!$('sendFiles').disabled) $('sendFiles').click();
+      }
+    });
+    $('closeImage').addEventListener('click',() => $('imageDialog').close());
+    $('closeImageBottom').addEventListener('click',() => $('imageDialog').close());
+    $('imageDialog').addEventListener('close',() => $('largeImage').removeAttribute('src'));
+    $('largeImage').addEventListener('error',() => {
+      if ($('imageDialog').open) {$('largeImage').hidden = true; $('imageError').hidden = false;}
+    });
+    window.addEventListener('dragover',event => event.preventDefault()); window.addEventListener('drop',event => event.preventDefault());
+    $('sendFiles').addEventListener('click',async () => {
+      if (state.uploading || !state.files.length) return;
+      state.uploading = true; state.cancel = false; queueRender();
+      $('progressBox').hidden = false; $('cancelUpload').hidden = false;
+      const total = state.files.length; let completed = 0;
+      try {
+        while (state.files.length && !state.cancel) {
+          await upload(state.files[0],completed + 1,total);
+          state.files.shift(); completed++; queueRender(); state.version = ''; await poll();
+        }
+        if (completed) toast(completed + ' 个文件已发送');
+      } catch (error) {if (error.aborted) toast('已取消上传，尚未完成的文件可重新发送'); else handleError(error);}
+      finally {
+        state.uploading = false; state.xhr = null; $('progressBox').hidden = true;
+        $('cancelUpload').hidden = true; queueRender(); state.version = ''; poll();
+      }
+    });
+    $('cancelUpload').addEventListener('click',() => {state.cancel = true; if (state.xhr) state.xhr.abort();});
+    $('clearAll').addEventListener('click',() => confirmDelete()); $('confirmCancel').addEventListener('click',() => $('confirmDialog').close());
+    $('confirmDelete').addEventListener('click',async () => {
+      if (!state.deleteTarget) return;
+      $('confirmDelete').disabled = true;
+      try {
+        await api('/api/items' + (state.deleteTarget === 'all' ? '' : '/' + state.deleteTarget),{method:'DELETE'});
+        $('confirmDialog').close(); toast('已删除中转记录'); state.version = ''; await poll();
+      } catch (error) {$('confirmDialog').close(); state.version = ''; poll(); handleError(error);}
+      finally {$('confirmDelete').disabled = false; state.deleteTarget = null;}
+    });
+    document.addEventListener('visibilitychange',() => {if (!document.hidden) poll();});
+    window.addEventListener('beforeunload',event => {if (state.uploading) {event.preventDefault(); event.returnValue = '';}});
+    (async () => {try {await enter(await api('/api/session'));} catch (error) {showLogin(error.status === 401 ? '' : '无法连接服务，请检查 Python 启动窗口');}})();
+  </script>
+</body>
+</html>
