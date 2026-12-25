@@ -31,7 +31,7 @@ MAX_TEXT = 20_000
 MAX_ITEMS = 100
 SESSION_SECONDS = 12 * 3600
 COOKIE = "lan_share_session"
-DEFAULT_CODE = "12345678"
+DEFAULT_CODE = "123456"
 ID_RE = re.compile(r"[a-f0-9]{32}\Z")
 
 
@@ -150,6 +150,8 @@ class Store:
         db.execute("DELETE FROM items WHERE id=?", (row["id"],))
 
     def _prune(self, db):
+        if not self.retention:
+            return
         rows = db.execute("SELECT * FROM items ORDER BY created DESC, rowid DESC").fetchall()
         cutoff, changed = time.time() - self.retention, False
         for index, row in enumerate(rows):
@@ -172,8 +174,10 @@ class Store:
             used = db.execute("SELECT COALESCE(SUM(size), 0) FROM items WHERE kind='file'").fetchone()[0]
             result = {"version": self.revision, "used_bytes": used}
             if str(self.revision) != version:
+                # SQLite treats a negative LIMIT as unlimited.
+                limit = MAX_ITEMS if self.retention else -1
                 result["items"] = [dict(row) for row in db.execute(
-                    "SELECT * FROM items ORDER BY created DESC, rowid DESC LIMIT ?", (MAX_ITEMS,))]
+                    "SELECT * FROM items ORDER BY created DESC, rowid DESC LIMIT ?", (limit,))]
                 for item in result["items"]:
                     item["image_type"] = ""
                     if item["kind"] == "file" and item["size"] <= IMAGE_PREVIEW_LIMIT:
@@ -380,7 +384,10 @@ class Handler(BaseHTTPRequestHandler):
             raise RequestError(400, "Host 不正确")
         try:
             host = urlsplit("//" + hosts[0])
-            if (host.hostname not in self.server.allowed_hosts or host.username is not None
+            # Hostname lookup can miss the local IP that accepted this connection.
+            local_ip = self.connection.getsockname()[0]
+            allowed_hosts = self.server.allowed_hosts | {local_ip}
+            if (host.hostname not in allowed_hosts or host.username is not None
                     or host.password is not None or host.path or host.query or host.fragment):
                 raise ValueError("host")
             expected_port = self.server.server_port
@@ -451,7 +458,7 @@ class Handler(BaseHTTPRequestHandler):
                 "max_file_bytes": self.server.store.max_file, "max_total_bytes": self.server.store.max_total,
                 "max_image_preview_bytes": IMAGE_PREVIEW_LIMIT,
                 "max_text": MAX_TEXT, "retention_hours": self.server.store.retention / 3600,
-                "max_items": MAX_ITEMS, "https": self.server.https,
+                "max_items": MAX_ITEMS if self.server.store.retention else None, "https": self.server.https,
                 "share_urls": [f"{scheme}://{address}:{self.server.server_port}" for address in addresses]}
 
     def _download(self, item_id, preview=False):
@@ -584,14 +591,14 @@ def main(argv=None):
     parser.add_argument("--data-dir", type=Path, default=Path(__file__).resolve().parent / ".lan-share-data")
     parser.add_argument("--max-file-mb", type=int, default=512)
     parser.add_argument("--max-total-mb", type=int, default=2048)
-    parser.add_argument("--keep-hours", type=float, default=24)
+    parser.add_argument("--keep-hours", type=float, default=0, help="记录保留小时数，0 表示永久保留（默认）")
     parser.add_argument("--cert", type=Path, help="可选：HTTPS PEM 证书")
     parser.add_argument("--key", type=Path, help="可选：HTTPS PEM 私钥")
     parser.add_argument("--open", action="store_true", help="启动后打开本机浏览器")
     args = parser.parse_args(argv)
     if not 1 <= args.port <= 65535:
         parser.error("端口需要在 1–65535 之间")
-    if args.max_file_mb <= 0 or args.max_total_mb < args.max_file_mb or not 0 < args.keep_hours <= 8760:
+    if args.max_file_mb <= 0 or args.max_total_mb < args.max_file_mb or not 0 <= args.keep_hours <= 8760:
         parser.error("请检查容量和保留时间：总容量需不小于单文件限制，保留时间为 0–8760 小时")
     if args.code is not None and not re.fullmatch(r"[A-Za-z0-9_-]{6,64}", args.code):
         parser.error("访问码需要 6–64 位字母、数字、下划线或横线")
@@ -639,7 +646,10 @@ def main(argv=None):
     print("访问码模式：" + code_mode)
     print("访问码：" + code)
     print(f"单文件上限：{args.max_file_mb} MB；总空间：{args.max_total_mb} MB")
-    print(f"保留最近 {MAX_ITEMS} 条记录，{args.keep_hours:g} 小时后自动清理。")
+    if args.keep_hours:
+        print(f"保留最近 {MAX_ITEMS} 条记录，{args.keep_hours:g} 小时后自动清理。")
+    else:
+        print("中转记录永久保留。")
     print("数据目录：" + str(store.root))
     print("保持此窗口打开。按 Ctrl+C 停止服务。")
     print("传输方式：" + ("HTTPS（加密）" if args.cert else "HTTP（未加密，仅用于可信局域网）"), flush=True)
@@ -652,8 +662,10 @@ def main(argv=None):
             except (OSError, sqlite3.Error) as error:
                 print("[清理提示] " + str(error), file=sys.stderr)
 
-    cleaner = threading.Thread(target=housekeeping, name="retention-cleanup", daemon=True)
-    cleaner.start()
+    cleaner = None
+    if store.retention:
+        cleaner = threading.Thread(target=housekeeping, name="retention-cleanup", daemon=True)
+        cleaner.start()
     if args.open:
         try:
             webbrowser.open(own_url)
@@ -666,7 +678,8 @@ def main(argv=None):
     finally:
         stop.set()
         server.server_close()
-        cleaner.join(timeout=1)
+        if cleaner is not None:
+            cleaner.join(timeout=1)
     return 0
 
 

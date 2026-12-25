@@ -177,7 +177,11 @@
     }
     function storageNote() {
       if (!state.config) return;
-      $('storageNote').textContent = '已用 ' + bytes(state.used) + ' / ' + bytes(state.config.max_total_bytes) + ' · 最近 ' + state.config.max_items + ' 条 · 保留 ' + state.config.retention_hours + ' 小时';
+      const {max_total_bytes, max_items, retention_hours} = state.config;
+      const retention = retention_hours
+        ? '最近 ' + max_items + ' 条 · 保留 ' + retention_hours + ' 小时'
+        : '记录永久保留';
+      $('storageNote').textContent = '已用 ' + bytes(state.used) + ' / ' + bytes(max_total_bytes) + ' · ' + retention;
     }
     async function enter(config) {
       state.config = config; state.csrf = config.csrf; deviceId = config.device_id;
